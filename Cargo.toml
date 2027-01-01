@@ -1,0 +1,20 @@
+[package]
+name = "cpal-mic-repro"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[features]
+# Needs the cpal branch with `Device::low_latency_input`.
+fix = []
+
+[dependencies]
+android-activity = { version = "0.6", features = ["native-activity"] }
+jni = "0.21"
+cpal = { path = "../cpal", features = ["realtime"] }
+
+[profile.release]
+strip = true
